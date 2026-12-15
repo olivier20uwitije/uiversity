@@ -1,0 +1,21 @@
+{
+  "name": "uni360",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"npm:dev --workspace server\" \"npm:dev --workspace client\"",
+    "start": "concurrently -k -n API,WEB -c cyan,magenta \"npm:start --workspace server\" \"npm:preview --workspace client\"",
+    "build": "npm run build --workspace client",
+    "db:setup": "npm run db:setup --workspace server",
+    "db:reset": "npm run db:setup --workspace server -- --fresh && npm run db:seed --workspace server",
+    "db:seed": "npm run db:seed --workspace server",
+    "lint": "npm run lint --workspace server && npm run lint --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

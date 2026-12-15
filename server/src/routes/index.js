@@ -1,0 +1,46 @@
+import { Router } from 'express';
+import adminRoutes from '../modules/admin/routes.js';
+import announcementsRoutes from '../modules/announcements/routes.js';
+import authRoutes from '../modules/auth/routes.js';
+import careerRoutes from '../modules/career/routes.js';
+import communityRoutes from '../modules/community/routes.js';
+import coursesRoutes from '../modules/courses/routes.js';
+import dashboardRoutes from '../modules/dashboard/routes.js';
+import financeRoutes from '../modules/finance/routes.js';
+import learningRoutes from '../modules/learning/routes.js';
+import mentorshipRoutes from '../modules/mentorship/routes.js';
+import notificationsRoutes from '../modules/notifications/routes.js';
+import opportunitiesRoutes from '../modules/opportunities/routes.js';
+import plannerRoutes from '../modules/planner/routes.js';
+import portfolioRoutes from '../modules/portfolio/routes.js';
+import projectsRoutes from '../modules/projects/routes.js';
+import reportsRoutes from '../modules/reports/routes.js';
+import skillsRoutes from '../modules/skills/routes.js';
+import studyGroupsRoutes from '../modules/study-groups/routes.js';
+import tasksRoutes from '../modules/tasks/routes.js';
+import usersRoutes from '../modules/users/routes.js';
+
+const router = Router();
+
+router.use('/auth', authRoutes);
+router.use('/users', usersRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.use('/courses', coursesRoutes);
+router.use('/learning', learningRoutes);
+router.use('/planner', plannerRoutes);
+router.use('/tasks', tasksRoutes);
+router.use('/skills', skillsRoutes);
+router.use('/career', careerRoutes);
+router.use('/opportunities', opportunitiesRoutes);
+router.use('/projects', projectsRoutes);
+router.use('/portfolio', portfolioRoutes);
+router.use('/community', communityRoutes);
+router.use('/study-groups', studyGroupsRoutes);
+router.use('/mentorship', mentorshipRoutes);
+router.use('/finance', financeRoutes);
+router.use('/reports', reportsRoutes);
+router.use('/notifications', notificationsRoutes);
+router.use('/announcements', announcementsRoutes);
+router.use('/admin', adminRoutes);
+
+export default router;
