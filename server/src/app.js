@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import { env } from './config/environment.js';
+import { healthCheck } from './config/database.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import routes from './routes/index.js';
 
@@ -15,8 +16,18 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
   contentSecurityPolicy: false,
 }));
+const allowedOrigins = env.clientUrl
+  .split(',')
+  .map((url) => url.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(cors({
-  origin: env.clientUrl.split(',').map((url) => url.trim()),
+  origin(origin, callback) {
+    if (!origin) return callback(null, true);
+    const normalized = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(normalized)) return callback(null, true);
+    return callback(null, false);
+  },
   credentials: true,
 }));
 app.use(express.json({ limit: '2mb' }));
@@ -38,6 +49,18 @@ app.use('/uploads', express.static(path.join(env.serverRoot, 'uploads'), {
 
 app.get('/api/health', (req, res) => {
   res.json({ success: true, data: { status: 'ok', name: 'UNI360 API', time: new Date().toISOString() } });
+});
+
+app.get('/api/health/db', async (req, res) => {
+  try {
+    const data = await healthCheck();
+    if (data.status !== 'ok') {
+      return res.status(503).json({ success: false, message: 'Database unavailable' });
+    }
+    return res.json({ success: true, data });
+  } catch (error) {
+    return res.status(503).json({ success: false, message: 'Database unavailable' });
+  }
 });
 
 app.use('/api', routes);

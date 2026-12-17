@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
+import { connectionConfig } from '../src/config/database.js';
 import { env } from '../src/config/environment.js';
 
 const escapeIdentifier = (value) => `\`${String(value).replace(/`/g, '``')}\``;
@@ -14,13 +15,7 @@ const runStatements = async (connection, sql) => {
   }
 };
 
-const connection = await mysql.createConnection({
-  host: env.db.host,
-  port: env.db.port,
-  user: env.db.user,
-  password: env.db.password,
-  multipleStatements: false,
-});
+const connection = await mysql.createConnection(connectionConfig({ multipleStatements: false }));
 
 try {
   if (process.argv.includes('--fresh')) {

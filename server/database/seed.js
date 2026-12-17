@@ -1,17 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
+import { connectionConfig } from '../src/config/database.js';
 import { env } from '../src/config/environment.js';
 
 const escapeIdentifier = (value) => `\`${String(value).replace(/`/g, '``')}\``;
 
-const connection = await mysql.createConnection({
-  host: env.db.host,
-  port: env.db.port,
-  user: env.db.user,
-  password: env.db.password,
-  database: env.db.name,
-});
+const connection = await mysql.createConnection(connectionConfig({ database: env.db.name }));
 
 try {
   await connection.query('SET FOREIGN_KEY_CHECKS = 0');
